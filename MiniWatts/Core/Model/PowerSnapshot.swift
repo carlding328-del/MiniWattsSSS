@@ -432,7 +432,7 @@ nonisolated struct PowerSnapshot: @unchecked Sendable {
             guard sum.count > 1 else { return reading }
             return HIDSensors.Reading(name: reading.name,
                                       kind: reading.kind,
-                                      value: sum.total / Double(sum.count),
+                                      value: (DeviceForm.current == .duo && reading.kind == .current) ? sum.total : sum.total / Double(sum.count),
                                       key: reading.key,
                                       index: reading.index)
         }
